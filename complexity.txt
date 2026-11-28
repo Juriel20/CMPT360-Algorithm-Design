@@ -1,0 +1,204 @@
+LCubS TIME AND SPACE COMPLEXITY ANALYSIS
+
+1. BASELINE ALGORITHM
+
+time Complexity:
+
+each character creates two recursive branches:
+include or exclude.
+
+the recursion tree contains 2^n leaves and
+2^(n+1) - 1 total nodes.
+
+checking whether a subsequence is cubic requires
+up to O(n) time. Across all subsequences, the
+total length processed is Theta(n * 2^n).
+
+Therefore:
+
+T(n) = Theta(n * 2^n)
+
+Space Complexity:
+
+The recursion depth is n.
+
+because Python strings are immutable, recursive
+calls may retain separate strings of increasing
+length.
+
+1 + 2 + ... + n = Theta(n^2)
+
+Therefore:
+
+Space = Theta(n^2)
+
+
+2. STANDARD DYNAMIC PROGRAMMING ALGORITHM
+
+partition Enumeration:
+
+two partition boundaries are selected from n-1
+possible positions.
+
+number of partitions:
+
+(n-1)(n-2)/2 = Theta(n^2)
+
+Three Sequence LCS:
+
+Let a, b, and c represent the partition lengths.
+
+The DP table contains:
+
+(a+1)(b+1)(c+1) states
+
+Each state requires constant computational work.
+
+For nonempty partitions:
+
+Time = Theta(a * b * c)
+Space = Theta(a * b * c)
+
+Since a + b + c = n:
+
+a * b * c <= (n/3)^3
+
+Therefore, each DP computation requires at most
+O(n^3) time.
+
+Total Time Complexity:
+
+There are O(n^2) partitions, each requiring
+at most O(n^3) work.
+
+T(n) = O(n^2) * O(n^3)
+     = O(n^5)
+
+there are also Theta(n^2) partitions whose
+three lengths are proportional to n.
+
+each requires Theta(n^3) work, establishing
+a matching lower bound.
+
+therefore:
+
+T(n) = Theta(n^5)
+
+Space Complexity:
+
+Only one DP table is stored at a time.
+
+the largest DP table requires Theta(n^3) space.
+
+therefore:
+
+Space = Theta(n^3)
+
+
+3. OPTIMIZED DYNAMIC PROGRAMMING ALGORITHM
+
+Let n represent the original sequence length.
+Let m represent the filtered sequence length.
+
+m <= n
+
+
+3.1 Character Frequency Filtering
+
+constructing the frequency dictionary requires
+expected O(n) time.
+
+Filtering the original sequence also requires
+expected O(n) time.
+
+Total time: O(n)
+Auxiliary space: O(n)
+
+
+3.2 Partition Length Pruning
+
+Calculating the minimum of three partition
+lengths requires constant time.
+
+There are at most O(m^2) partitions.
+
+Total time:
+
+O(m^2) * O(1) = O(m^2)
+
+Additional auxiliary space: O(1)
+
+
+3.3 Partition Frequency Pruning
+
+Cconstructing the frequency dictionaries and
+calculating the frequency upper bound requires
+expected O(m) time per evaluated partition.
+
+There are at most O(m^2) partitions.
+
+total time:
+
+O(m^2) * O(m) = O(m^3)
+
+Additional auxiliary space: O(m)
+
+
+3.4 Dynamic Programming
+
+Each remaining partition requires at most
+O(m^3) time.
+
+There are at most O(m^2) partitions.
+
+Total time:
+
+O(m^2) * O(m^3) = O(m^5)
+
+
+3.5 Total Time Complexity
+
+Combining all computational costs:
+
+T(n,m) = O(n + m^2 + m^3 + m^5)
+
+Removing lower order terms:
+
+T(n,m) = O(n + m^5)
+
+Since m <= n:
+
+T(n) = O(n^5)
+
+
+3.6 Total Space Complexity
+
+Frequency dictionaries and filtered sequences
+require at most O(n) auxiliary space.
+
+The largest DP table requires O(m^3) space.
+
+Therefore:
+
+Space = O(n + m^3)
+
+Since m <= n:
+
+Space = O(n^3)
+
+
+4.COMPLEXITY COMPARISON
+
+Algorithm       Time                 Space
+------------------------------------------------
+Baseline        Theta(n * 2^n)       Theta(n^2)
+Standard DP     Theta(n^5)           Theta(n^3)
+Optimized DP    O(n^5)               O(n^3)
+------------------------------------------------
+
+
+5. AI ASSISTANCE DISCLOSURE
+
+ChatGPT assisted in deriving, explaining,
+and organizing the time and space complexity
+analysis.
