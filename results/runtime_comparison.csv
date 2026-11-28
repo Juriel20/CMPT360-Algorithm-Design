@@ -1,0 +1,106 @@
+experiment,algorithm,input_length,alphabet_size,trial,sequence,runtime_seconds,solution_length,filtered_length,characters_removed,total_partitions,length_pruned,frequency_pruned,dp_calls,dp_cells
+Runtime Comparison,Baseline,3,4,1,aac,1.1201000006622053e-05,0,,,,,,,
+Runtime Comparison,Standard DP,3,4,1,aac,1.1011000026428519e-05,0,,,,,,,
+Runtime Comparison,Optimized DP,3,4,1,aac,6.181999992804776e-06,0,0,3,0,0,0,0,0
+Runtime Comparison,Baseline,3,4,2,bbb,3.46599995282304e-06,3,,,,,,,
+Runtime Comparison,Standard DP,3,4,2,bbb,6.191000011313008e-06,3,,,,,,,
+Runtime Comparison,Optimized DP,3,4,2,bbb,1.2865000030615192e-05,3,3,0,1,0,0,1,1
+Runtime Comparison,Baseline,3,4,3,aad,3.235999997741601e-06,0,,,,,,,
+Runtime Comparison,Standard DP,3,4,3,aad,4.848999992645986e-06,0,,,,,,,
+Runtime Comparison,Optimized DP,3,4,3,aad,3.4970000228895515e-06,0,0,3,0,0,0,0,0
+Runtime Comparison,Baseline,3,4,4,aaa,3.116000016234466e-06,3,,,,,,,
+Runtime Comparison,Standard DP,3,4,4,aaa,4.448000026968657e-06,3,,,,,,,
+Runtime Comparison,Optimized DP,3,4,4,aaa,3.445499999088497e-05,3,3,0,1,0,0,1,1
+Runtime Comparison,Baseline,3,4,5,bba,3.045000028123468e-06,0,,,,,,,
+Runtime Comparison,Standard DP,3,4,5,bba,4.378999960863439e-06,0,,,,,,,
+Runtime Comparison,Optimized DP,3,4,5,bba,3.356000036092155e-06,0,0,3,0,0,0,0,0
+Runtime Comparison,Baseline,6,4,1,bdbdca,1.1961999973664206e-05,0,,,,,,,
+Runtime Comparison,Standard DP,6,4,1,bdbdca,2.3745000021335727e-05,0,,,,,,,
+Runtime Comparison,Optimized DP,6,4,1,bdbdca,3.6470000281951798e-06,0,0,6,0,0,0,0,0
+Runtime Comparison,Baseline,6,4,2,bdccbb,1.1821999976291409e-05,3,,,,,,,
+Runtime Comparison,Standard DP,6,4,2,bdccbb,2.2962999992159894e-05,3,,,,,,,
+Runtime Comparison,Optimized DP,6,4,2,bdccbb,8.526000044639659e-06,3,3,3,1,0,0,1,1
+Runtime Comparison,Baseline,6,4,3,caadac,1.2965000053100084e-05,3,,,,,,,
+Runtime Comparison,Standard DP,6,4,3,caadac,2.3393999981635716e-05,3,,,,,,,
+Runtime Comparison,Optimized DP,6,4,3,caadac,4.096999987268646e-06,3,3,3,1,0,0,1,1
+Runtime Comparison,Baseline,6,4,4,ccadad,1.1100999984137161e-05,0,,,,,,,
+Runtime Comparison,Standard DP,6,4,4,ccadad,1.9356999985120638e-05,0,,,,,,,
+Runtime Comparison,Optimized DP,6,4,4,ccadad,1.4120000173534208e-06,0,0,6,0,0,0,0,0
+Runtime Comparison,Baseline,6,4,5,accbaa,1.0770999949727411e-05,3,,,,,,,
+Runtime Comparison,Standard DP,6,4,5,accbaa,2.325399998426292e-05,3,,,,,,,
+Runtime Comparison,Optimized DP,6,4,5,accbaa,8.196000010229909e-06,3,3,3,1,0,0,1,1
+Runtime Comparison,Baseline,9,4,1,bcabadcdc,7.940000000417058e-05,3,,,,,,,
+Runtime Comparison,Standard DP,9,4,1,bcabadcdc,9.795599999051774e-05,3,,,,,,,
+Runtime Comparison,Optimized DP,9,4,1,bcabadcdc,8.44599998117701e-06,3,3,6,1,0,0,1,1
+Runtime Comparison,Baseline,9,4,2,bccbcabbb,8.712499999319334e-05,3,,,,,,,
+Runtime Comparison,Standard DP,9,4,2,bccbcabbb,9.932799997613984e-05,3,,,,,,,
+Runtime Comparison,Optimized DP,9,4,2,bccbcabbb,2.6200000036169513e-05,3,8,1,21,12,7,2,28
+Runtime Comparison,Baseline,9,4,3,ddcbcabac,9.282500002427696e-05,3,,,,,,,
+Runtime Comparison,Standard DP,9,4,3,ddcbcabac,9.812500002226443e-05,3,,,,,,,
+Runtime Comparison,Optimized DP,9,4,3,ddcbcabac,8.53699998515367e-06,3,3,6,1,0,0,1,1
+Runtime Comparison,Baseline,9,4,4,dcabcbddd,7.934000001341701e-05,3,,,,,,,
+Runtime Comparison,Standard DP,9,4,4,dcabcbddd,9.669299998904535e-05,3,,,,,,,
+Runtime Comparison,Optimized DP,9,4,4,dcabcbddd,9.5280000209641e-06,3,4,5,3,2,0,1,2
+Runtime Comparison,Baseline,9,4,5,bcbbcddcb,7.877000001599299e-05,3,,,,,,,
+Runtime Comparison,Standard DP,9,4,5,bcbbcddcb,0.00012139000000388478,3,,,,,,,
+Runtime Comparison,Optimized DP,9,4,5,bcbbcddcb,2.3886000008133124e-05,3,7,2,15,10,2,3,32
+Runtime Comparison,Baseline,12,4,1,bdaaabbdaddd,0.0006190329999640198,3,,,,,,,
+Runtime Comparison,Standard DP,12,4,1,bdaaabbdaddd,0.0003261280000401712,3,,,,,,,
+Runtime Comparison,Optimized DP,12,4,1,bdaaabbdaddd,7.853900001464353e-05,3,12,0,55,22,28,5,256
+Runtime Comparison,Baseline,12,4,2,caaccacdbdac,0.0006194640000103391,6,,,,,,,
+Runtime Comparison,Standard DP,12,4,2,caaccacdbdac,0.0003382709999755207,6,,,,,,,
+Runtime Comparison,Optimized DP,12,4,2,caaccacdbdac,3.297300003168857e-05,6,9,3,28,21,3,4,83
+Runtime Comparison,Baseline,12,4,3,bacbbcbacdaa,0.0006180720000088513,6,,,,,,,
+Runtime Comparison,Standard DP,12,4,3,bacbbcbacdaa,0.0003468269999871154,6,,,,,,,
+Runtime Comparison,Optimized DP,12,4,3,bacbbcbacdaa,3.700999997136023e-05,6,11,1,45,29,14,2,66
+Runtime Comparison,Baseline,12,4,4,ccbabaadabbd,0.0006014389999791092,3,,,,,,,
+Runtime Comparison,Standard DP,12,4,4,ccbabaadabbd,0.00032601700002032885,3,,,,,,,
+Runtime Comparison,Optimized DP,12,4,4,ccbabaadabbd,2.700099997809957e-05,3,8,4,21,13,5,3,44
+Runtime Comparison,Baseline,12,4,5,bcdbbcdcddab,0.0006044360000032611,6,,,,,,,
+Runtime Comparison,Standard DP,12,4,5,bcdbbcdcddab,0.0003512159999559117,6,,,,,,,
+Runtime Comparison,Optimized DP,12,4,5,bcdbbcdcddab,6.48529999693892e-05,6,11,1,45,29,10,6,242
+Runtime Comparison,Baseline,15,4,1,bacabbaaabaacab,0.005441361999999117,9,,,,,,,
+Runtime Comparison,Standard DP,15,4,1,bacabbaaabaacab,0.0009117980000041825,9,,,,,,,
+Runtime Comparison,Optimized DP,15,4,1,bacabbaaabaacab,6.166600002188716e-05,9,13,2,66,55,6,5,239
+Runtime Comparison,Baseline,15,4,2,cdbbdbddbaadcdd,0.005222426000045743,6,,,,,,,
+Runtime Comparison,Standard DP,15,4,2,cdbbdbddbaadcdd,0.000845652999998947,6,,,,,,,
+Runtime Comparison,Optimized DP,15,4,2,cdbbdbddbaadcdd,4.6557999951346574e-05,6,11,4,45,34,7,4,133
+Runtime Comparison,Baseline,15,4,3,daaadcabbbdbdbc,0.004924081000012848,6,,,,,,,
+Runtime Comparison,Standard DP,15,4,3,daaadcabbbdbdbc,0.0008502520000206459,6,,,,,,,
+Runtime Comparison,Optimized DP,15,4,3,daaadcabbbdbdbc,0.00010263399997256784,6,13,2,66,29,32,5,247
+Runtime Comparison,Baseline,15,4,4,dbadaaaabbdddbd,0.005165118000036273,6,,,,,,,
+Runtime Comparison,Standard DP,15,4,4,dbadaaaabbdddbd,0.000943618000007973,6,,,,,,,
+Runtime Comparison,Optimized DP,15,4,4,dbadaaaabbdddbd,0.00015312100003939122,6,15,0,91,54,29,8,708
+Runtime Comparison,Baseline,15,4,5,abdadcdcddbbcba,0.005026444999998603,6,,,,,,,
+Runtime Comparison,Standard DP,15,4,5,abdadcdcddbbcba,0.0008780340000384967,6,,,,,,,
+Runtime Comparison,Optimized DP,15,4,5,abdadcdcddbbcba,0.00019437800000332572,6,15,0,91,43,35,13,980
+Runtime Comparison,Baseline,18,4,1,acaadbaabaabdabaad,0.04106710799999291,12,,,,,,,
+Runtime Comparison,Standard DP,18,4,1,acaadbaabaabdabaad,0.0018924660000152471,12,,,,,,,
+Runtime Comparison,Optimized DP,18,4,1,acaadbaabaabdabaad,0.0001256880000255478,12,17,1,120,101,13,6,762
+Runtime Comparison,Baseline,18,4,2,ccbcbcdbcdcaadaabc,0.037125408999997944,9,,,,,,,
+Runtime Comparison,Standard DP,18,4,2,ccbcbcdbcdcaadaabc,0.001799479999988307,9,,,,,,,
+Runtime Comparison,Optimized DP,18,4,2,ccbcbcdbcdcaadaabc,0.00010555999995176535,9,18,0,136,101,30,5,502
+Runtime Comparison,Baseline,18,4,3,bcabccbdcacabcaabc,0.037217192000014165,12,,,,,,,
+Runtime Comparison,Standard DP,18,4,3,bcabccbdcacabcaabc,0.0018168429999718683,12,,,,,,,
+Runtime Comparison,Optimized DP,18,4,3,bcabccbdcacabcaabc,9.970899998279492e-05,12,17,1,120,98,17,5,590
+Runtime Comparison,Baseline,18,4,4,cbcbcdcaadcaacbcbd,0.036379474999989725,6,,,,,,,
+Runtime Comparison,Standard DP,18,4,4,cbcbcdcaadcaacbcbd,0.001805592000039269,6,,,,,,,
+Runtime Comparison,Optimized DP,18,4,4,cbcbcdcaadcaacbcbd,0.00039969800002381817,6,18,0,136,78,39,19,2996
+Runtime Comparison,Baseline,18,4,5,daaabacbdbaccacbba,0.03677716900000405,6,,,,,,,
+Runtime Comparison,Standard DP,18,4,5,daaabacbdbaccacbba,0.0017393860000538552,6,,,,,,,
+Runtime Comparison,Optimized DP,18,4,5,daaabacbdbaccacbba,0.00019943800003829892,6,16,2,105,66,28,11,1348
+Runtime Comparison,Baseline,21,4,1,cdbbbbdabcdbcbadadbbd,0.2882839160000117,12,,,,,,,
+Runtime Comparison,Standard DP,21,4,1,cdbbbbdabcdbcbadadbbd,0.0036472520000074837,12,,,,,,,
+Runtime Comparison,Optimized DP,21,4,1,cdbbbbdabcdbcbadadbbd,0.0005908699999963574,12,21,0,190,123,48,19,5100
+Runtime Comparison,Baseline,21,4,2,ccbbabdccaccdcaacbcaa,0.29035828700000366,12,,,,,,,
+Runtime Comparison,Standard DP,21,4,2,ccbbabdccaccdcaacbcaa,0.0036423929999500615,12,,,,,,,
+Runtime Comparison,Optimized DP,21,4,2,ccbbabdccaccdcaacbcaa,0.0005333309999855373,12,19,2,153,101,27,25,4854
+Runtime Comparison,Baseline,21,4,3,dccdadbcadabcdaccaccd,0.2982326399999806,9,,,,,,,
+Runtime Comparison,Standard DP,21,4,3,dccdadbcadabcdaccaccd,0.003625440999996954,9,,,,,,,
+Runtime Comparison,Optimized DP,21,4,3,dccdadbcadabcdaccaccd,0.0006347329999698559,9,19,2,153,104,21,28,5554
+Runtime Comparison,Baseline,21,4,4,cdcbbddbcdaccbdcdddbd,0.29507225999998354,12,,,,,,,
+Runtime Comparison,Standard DP,21,4,4,cdcbbddbcdaccbdcdddbd,0.003631360999975186,12,,,,,,,
+Runtime Comparison,Optimized DP,21,4,4,cdcbbddbcdaccbdcdddbd,0.0002897489999895697,12,20,1,171,127,34,10,2264
+Runtime Comparison,Baseline,21,4,5,baccabcbbbaabdaddbddd,0.2938049189999674,6,,,,,,,
+Runtime Comparison,Standard DP,21,4,5,baccabcbbbaabdaddbddd,0.0036088290000293455,6,,,,,,,
+Runtime Comparison,Optimized DP,21,4,5,baccabcbbbaabdaddbddd,0.0004051679999861335,6,21,0,190,86,90,14,2897

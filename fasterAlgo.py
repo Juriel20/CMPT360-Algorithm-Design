@@ -102,19 +102,33 @@ def lcs_three(A, B, C):
         else:
             k -= 1
 
-        # reverse and convert the result to a string
+    # reverse and convert the result to a string
     result.reverse()
     return "".join(result)
 
 
 
 # find the longest cubic subsequence
-def longest_cubic(S):
+def longest_cubic(S, return_stats=False):
+
+    original_length = len(S)
 
     # remove unnecessary characters
     S = filter_sequence(S)
 
     n = len(S)
+
+    # initialize performance statistics
+    stats = {
+        "original_length": original_length,
+        "filtered_length": n,
+        "characters_removed": original_length - n,
+        "total_partitions": 0,
+        "length_pruned": 0,
+        "frequency_pruned": 0,
+        "dp_calls": 0,
+        "dp_cells": 0
+    }
 
     best = ""
 
@@ -122,13 +136,17 @@ def longest_cubic(S):
     for i in range(1, n - 1):
         for j in range(i + 1, n):
 
-            # calculate the partition lengths
+            stats["total_partitions"] += 1
+
+            # calculate partition lengths
             a = i
             b = j - i
             c = n - j
 
             # partition length pruning
             if min(a, b, c) <= len(best):
+
+                stats["length_pruned"] += 1
                 continue
 
             # divide the sequence into three sections
@@ -138,21 +156,58 @@ def longest_cubic(S):
 
             # partition frequency pruning
             if frequency_bound(A, B, C) <= len(best):
+
+                stats["frequency_pruned"] += 1
                 continue
 
-            # find the common subseq
+            # record dynamic programming work
+            stats["dp_calls"] += 1
+            stats["dp_cells"] += a * b * c
+
+            # find the common subsequence
             X = lcs_three(A, B, C)
 
-            # update the longest common subseq
+            # update the best solution
             if len(X) > len(best):
                 best = X
 
-    return best * 3
+    result = best * 3
 
+    if return_stats:
+        return result, stats
+
+    return result
+
+def test_statistics():
+
+    S = "axbcyabczabc"
+
+    result, stats = faster(S, return_stats=True)
+
+    assert len(result) == 9
+
+    assert stats["original_length"] == 12
+    assert stats["filtered_length"] == 9
+    assert stats["characters_removed"] == 3
+
+    assert stats["total_partitions"] == (
+        stats["length_pruned"]
+        + stats["frequency_pruned"]
+        + stats["dp_calls"]
+    )
+
+    print("PASS: Performance statistics")
+    
 if __name__ == "__main__":
+
     S = input("Enter a sequence: ")
 
-    result = longest_cubic(S)
+    result, stats = longest_cubic(S, return_stats=True)
 
-    print("longest cubic subseq:", repr(result))
-    print("length:", len(result))
+    print("Longest cubic subseq:", repr(result))
+    print("Length:", len(result))
+
+    print("\nPerformance statistics:")
+
+    for name, value in stats.items():
+        print(f"{name}: {value}")
