@@ -1,3 +1,51 @@
+# count the occurrences of each character
+def count_frequency(S):
+
+    frequency = {}
+
+    for character in S:
+
+        if character in frequency:
+            frequency[character] += 1
+        else:
+            frequency[character] = 1
+
+    return frequency
+
+# remove characters that occur fewer than three times
+def filter_sequence(S):
+
+    frequency = count_frequency(S)
+
+    filtered = []
+
+    for character in S:
+
+        if frequency[character] >= 3:
+            filtered.append(character)
+
+    return "".join(filtered)
+
+
+# calculate the frequency upper bound of a partition
+def frequency_bound(A, B, C):
+
+    freq_A = count_frequency(A)
+    freq_B = count_frequency(B)
+    freq_C = count_frequency(C)
+
+    upper_bound = 0
+
+    for character in freq_A:
+
+        upper_bound += min(
+            freq_A[character],
+            freq_B.get(character, 0),
+            freq_C.get(character, 0)
+        )
+
+    return upper_bound
+
 def lcs_three(A, B, C):
 
     a = len(A)
@@ -58,9 +106,53 @@ def lcs_three(A, B, C):
     result.reverse()
     return "".join(result)
 
+
+
+# find the longest cubic subsequence
+def longest_cubic(S):
+
+    # remove unnecessary characters
+    S = filter_sequence(S)
+
+    n = len(S)
+
+    best = ""
+
+    # iterate through all possible split positions
+    for i in range(1, n - 1):
+        for j in range(i + 1, n):
+
+            # calculate the partition lengths
+            a = i
+            b = j - i
+            c = n - j
+
+            # partition length pruning
+            if min(a, b, c) <= len(best):
+                continue
+
+            # divide the sequence into three sections
+            A = S[:i]
+            B = S[i:j]
+            C = S[j:]
+
+            # partition frequency pruning
+            if frequency_bound(A, B, C) <= len(best):
+                continue
+
+            # find the common subseq
+            X = lcs_three(A, B, C)
+
+            # update the longest common subseq
+            if len(X) > len(best):
+                best = X
+
+    return best * 3
+
 if __name__ == "__main__":
-    print(repr(lcs_three("atcgt", "atgc", "atgca")))
-    print(repr(lcs_three("abc", "abc", "abc")))
-    print(repr(lcs_three("abc", "axc", "ayc")))
-    print(repr(lcs_three("abc", "def", "ghi")))
-    print(repr(lcs_three("", "abc", "abc")))
+    S = input("Enter a sequence: ")
+
+    result = longest_cubic(S)
+
+    print("longest cubic subseq:", repr(result))
+    print("length:", len(result))
