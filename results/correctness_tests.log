@@ -1,0 +1,18 @@
+Running fixed tests...
+PASS: '' -> Length: 0
+PASS: 'a' -> Length: 0
+PASS: 'ab' -> Length: 0
+PASS: 'aaa' -> Length: 3
+PASS: 'aabbcc' -> Length: 0
+PASS: 'aaabbb' -> Length: 3
+PASS: 'ababab' -> Length: 6
+PASS: 'abcabcabc' -> Length: 9
+PASS: 'aaaaaaaa' -> Length: 6
+PASS: 'abcxabcyabcz' -> Length: 9
+PASS: 'atcgtatgcatgca' -> Length: 9
+All fixed tests passed.
+
+Running randomized tests...
+All 100 randomized tests passed.
+
+All tests passed.
