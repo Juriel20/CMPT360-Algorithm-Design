@@ -1,0 +1,109 @@
+LCubS CORRECTNESS PROOFS
+
+1. BASELINE ALGORITHM
+
+The baseline recursively includes or excludes each
+character, enumerating all possible subsequences.
+
+Proof by Induction:
+
+When no characters remain, the algorithm checks
+whether the constructed subsequence is cubic.
+
+Otherwise, both recursive branches are evaluated,
+and the longer valid result is returned.
+
+Since every subsequence is considered, the result
+is optimal.
+
+
+2. THREE-SEQUENCE LCS
+
+Let D[i,j,k] represent the longest common
+subsequence length of three prefixes.
+
+- If any prefix is empty, return 0.
+- If all final characters match, add 1 to the
+  diagonal state.
+- Otherwise, take the maximum of the three
+  preceding states.
+
+By induction, each state computes the optimal
+length.
+
+Backtracking reconstructs an optimal common
+subsequence.
+
+
+3. PARTITION-BASED ALGORITHM
+
+Every nonempty cubic subsequence X^3 admits three
+consecutive partitions containing X.
+
+Enumerating every partition pair guarantees that
+an optimal partition is considered.
+
+Repeating a common subsequence of the three
+partitions produces a valid cubic subsequence.
+
+Selecting the longest result therefore produces
+an optimal cubic subsequence.
+
+
+4. CHARACTER FREQUENCY FILTERING
+
+Every character in a cubic subsequence must occur
+at least three times in the original sequence.
+
+Removing characters with frequency below three
+cannot eliminate any valid cubic subsequence.
+
+Therefore, filtering preserves optimality.
+
+
+5. PARTITION LENGTH PRUNING
+
+For any common subsequence X:
+
+|X| <= min(|A|, |B|, |C|)
+
+If this upper bound is no greater than the current
+best block length, the partition cannot improve
+the solution.
+
+Therefore, skipping it is safe.
+
+
+6. PARTITION FREQUENCY PRUNING
+
+For every character x:
+
+F_X(x) <= min(F_A(x), F_B(x), F_C(x))
+
+Summing over all characters x in the alphabet:
+
+|X| <= SUM min(F_A(x), F_B(x), F_C(x))
+
+If this upper bound cannot improve the current
+best block length, the partition can safely
+be skipped.
+
+
+7. OPTIMIZED ALGORITHM
+
+Filtering preserves all cubic subsequences.
+
+Both pruning techniques eliminate only partitions
+that cannot improve the current best solution.
+
+The current best solution never decreases in length.
+
+Since the remaining partitions are evaluated using
+an exact LCS algorithm, the optimized algorithm
+returns a longest cubic subsequence.
+
+
+8. AI DISCLOSURE
+
+ChatGPT assisted in developing, organizing, and
+summarizing the mathematical correctness proofs.
